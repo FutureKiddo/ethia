@@ -6,10 +6,9 @@
 // - Publica "kosmia.habitos" (lo de hoy y los últimos 60 días) para Elysium y los demás,
 //   y "kosmia.libro.<aparato>" para que tus otras Kosmia (la tablet) se junten con esta.
 // - Si no hay internet, lo que manda se guarda en una cola y sale luego.
+// Sin nada de Android: lo usan el móvil (EcoAndroid.kt, con sus SharedPreferences) y Kosmia para el PC (pc/).
 package com.nocheconfy.kosmia.eco
 
-import android.content.Context
-import android.content.SharedPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -23,12 +22,11 @@ import java.net.URL
 /** Algo ha ido mal, con un motivo que se puede enseñar tal cual. */
 class ErrorEco(motivo: String) : Exception(motivo)
 
-class Eco private constructor(ctx: Context) {
-    private val p: SharedPreferences = ctx.getSharedPreferences("eco", Context.MODE_PRIVATE)
+class Eco(private val p: Libreta, private val nombrePorDefecto: String = "Kosmia (móvil)") {
     private val cerrojo = Mutex()
 
     val conectado: Boolean get() = p.getBoolean("conectado", false)
-    val nombre: String get() = p.getString("nombre", null) ?: "Kosmia (móvil)"
+    val nombre: String get() = p.getString("nombre", null) ?: nombrePorDefecto
 
     /** La última vez que se habló bien con la nube (ms), o 0. */
     val ultimaVez: Long get() = p.getLong("ultimaVez", 0)
@@ -199,8 +197,8 @@ class Eco private constructor(ctx: Context) {
 
     // ------------------------------------------------------------ lo que llega para Kosmia
 
-    /** Un evento sin aplicar todavía. */
-    data class Llegado(val id: Long, val tipo: String, val datos: JSONObject, val origen: String, val para: String)
+    /** Un evento sin aplicar todavía ([hecho]: otro aparato ya lo cerró con eco_hecho). */
+    data class Llegado(val id: Long, val tipo: String, val datos: JSONObject, val origen: String, val para: String, val hecho: Boolean = false)
 
     /** Los eventos para Kosmia más nuevos que [desde] (por id), como mucho 100. */
     suspend fun eventos(desde: Long): List<Llegado> = enRed {
@@ -208,7 +206,15 @@ class Eco private constructor(ctx: Context) {
         if (r.codigo !in 200..299) throw ErrorEco(mensaje(r))
         val a = JSONArray(r.cuerpo)
         (0 until a.length()).map { a.getJSONObject(it) }
-            .map { Llegado(it.getLong("id"), it.optString("tipo"), it.optJSONObject("datos") ?: JSONObject(), it.optString("origen"), it.optString("para")) }
+            .map { Llegado(it.getLong("id"), it.optString("tipo"), it.optJSONObject("datos") ?: JSONObject(), it.optString("origen"), it.optString("para"), !it.isNull("hecho_en")) }
+    }
+
+    /** El id del último evento para Kosmia (0 si no hay): un aparato nuevo empieza desde ahí, sin repetir lo viejo. */
+    suspend fun ultimoEvento(): Long = enRed {
+        val r = pedir("GET", "/rest/v1/eco_eventos?para=in.($TIPO,todos)&order=id.desc&limit=1&select=id", sesion = sesion())
+        if (r.codigo !in 200..299) throw ErrorEco(mensaje(r))
+        val a = JSONArray(r.cuerpo)
+        if (a.length() == 0) 0L else a.getJSONObject(0).getLong("id")
     }
 
     /** Cierra un evento con su resultado (el nombre del hábito o «error: …»). */
@@ -233,11 +239,5 @@ class Eco private constructor(ctx: Context) {
         // cambiar lo deciden las reglas del servidor.
         private const val URL_BASE = "https://qrovmrhjojparnhbgwdd.supabase.co"
         private const val CLAVE = "sb_publishable_XK_8SYiMvRRIospfKUCR-Q_mRwuh4JW"
-
-        @Volatile private var unico: Eco? = null
-
-        fun de(ctx: Context): Eco = unico ?: synchronized(this) {
-            unico ?: Eco(ctx.applicationContext).also { unico = it }
-        }
     }
 }

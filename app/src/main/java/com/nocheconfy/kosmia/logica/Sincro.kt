@@ -255,6 +255,25 @@ object Sincro {
         return JSONObject().put("formato", GLAUX).put("version", 1).put("habitos", hs).put("registros", rs)
     }
 
+    /** El estado de cada Kosmia en la casa: «kosmia.libro.<aparato>» (las demás Kosmia lo juntan con lo suyo). */
+    const val CLAVE_LIBRO = "kosmia.libro."
+
+    fun claveLibro(dispositivo: String) = CLAVE_LIBRO + dispositivo.lowercase().replace(Regex("[^a-z0-9]"), "").take(40).ifEmpty { "kosmia" }
+
+    /** Lo que se comparte con tus otras Kosmia: todos los hábitos y los registros de los últimos 120 días (cabe en 128 KB). */
+    fun recortado(libro: Libro, hoy: LocalDate): JSONObject {
+        val desde = hoy.minusDays(120)
+        var j = aJson(libro.copy(registros = libro.registros.filter { !it.fecha.isBefore(desde) }))
+        // por si acaso: si se pasa de tamaño, menos días
+        var dias = 120L
+        while (j.toString().length > 120_000 && dias > 14) {
+            dias /= 2
+            val d = hoy.minusDays(dias)
+            j = aJson(libro.copy(registros = libro.registros.filter { !it.fecha.isBefore(d) }))
+        }
+        return j
+    }
+
     fun hhmm(t: LocalTime) = "%02d:%02d".format(t.hour, t.minute)
     fun hora(s: String?): LocalTime? = s?.let { Regex("^(\\d{1,2}):(\\d{2})").find(it.trim()) }?.let {
         val h = it.groupValues[1].toInt(); val m = it.groupValues[2].toInt()

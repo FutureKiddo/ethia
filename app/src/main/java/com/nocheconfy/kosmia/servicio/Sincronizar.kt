@@ -14,10 +14,10 @@ import androidx.work.WorkerParameters
 import com.nocheconfy.kosmia.datos.Kosmia
 import com.nocheconfy.kosmia.eco.Eco
 import com.nocheconfy.kosmia.eco.ErrorEco
+import com.nocheconfy.kosmia.eco.de
 import com.nocheconfy.kosmia.logica.EventoEco
 import com.nocheconfy.kosmia.logica.EventosEco
 import com.nocheconfy.kosmia.logica.Sincro
-import org.json.JSONObject
 import java.time.Instant
 import java.time.LocalDate
 import java.util.concurrent.TimeUnit
@@ -49,8 +49,8 @@ class Sincronizar(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx,
             }
 
             // las otras Kosmia
-            val mia = CLAVE_LIBRO + limpio(k.dispositivo)
-            for ((clave, datos) in eco.estados(CLAVE_LIBRO)) {
+            val mia = Sincro.claveLibro(k.dispositivo)
+            for ((clave, datos) in eco.estados(Sincro.CLAVE_LIBRO)) {
                 if (clave == mia) continue
                 runCatching { k.juntar(Sincro.deJson(datos), empujar = false) }
             }
@@ -59,32 +59,15 @@ class Sincronizar(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx,
             val libro = k.libro.value
             val hoy = LocalDate.now()
             eco.publicar("kosmia.habitos", EventosEco.estado(libro, hoy, Build.MODEL, Instant.now().toString()))
-            eco.publicar(mia, recortado(libro, hoy))
+            eco.publicar(mia, Sincro.recortado(libro, hoy))
             Result.success()
         } catch (_: ErrorEco) {
             Result.retry()
         }
     }
 
-    /** Lo que se comparte con tus otras Kosmia: todos los hábitos y los registros de los últimos 120 días (cabe en 128 KB). */
-    private fun recortado(libro: com.nocheconfy.kosmia.logica.Libro, hoy: LocalDate): JSONObject {
-        val desde = hoy.minusDays(120)
-        var j = Sincro.aJson(libro.copy(registros = libro.registros.filter { !it.fecha.isBefore(desde) }))
-        // por si acaso: si se pasa de tamaño, menos días
-        var dias = 120L
-        while (j.toString().length > 120_000 && dias > 14) {
-            dias /= 2
-            val d = hoy.minusDays(dias)
-            j = Sincro.aJson(libro.copy(registros = libro.registros.filter { !it.fecha.isBefore(d) }))
-        }
-        return j
-    }
-
     companion object {
-        const val CLAVE_LIBRO = "kosmia.libro."
         private val red = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-
-        private fun limpio(s: String) = s.lowercase().replace(Regex("[^a-z0-9]"), "").take(40).ifEmpty { "kosmia" }
 
         /** Tras un cambio: en unos segundos (si llegan varios cambios seguidos, solo una vuelta). */
         fun pronto(ctx: Context) {

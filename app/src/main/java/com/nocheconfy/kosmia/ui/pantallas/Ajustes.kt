@@ -194,7 +194,7 @@ fun PantallaAjustes(amb: Ambiente) {
             Row(Modifier.fillMaxWidth().padding(top = 30.dp).entrada(7, recien), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                 Icono(Iconos.meandro, Colores.Egeo, tam = 18.dp)
                 Spacer(Modifier.width(10.dp))
-                BasicText("Kosmia 0.2.0 · tus hábitos, en el Egeo", style = texto(13.sp, Colores.Gris))
+                BasicText("Kosmia 0.3.0 · tus hábitos, en el Egeo", style = texto(13.sp, Colores.Gris))
             }
         }
     }

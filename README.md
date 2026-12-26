@@ -13,19 +13,23 @@ Página: https://futurekiddo.github.io/kosmia/
 - **Una a una**, **Tu día** por horas, **Tu semana** y medio año de un vistazo.
 - Si un día no puedes, un comodín guarda tu racha.
 - Si llevabas tus hábitos en Glaux, te los traes en un momento.
+- **En el PC (Windows):** Hoy, tu día y tu semana a la vez, clic derecho y atajos de teclado, avisos desde la bandeja y la misma casa que el móvil para tenerlo todo sincronizado.
 
 ## Descargar
 
-- **APK:** en [la última versión](https://github.com/FutureKiddo/kosmia/releases/latest).
+- **Android (APK)** y **Windows** (`Instalar Kosmia.exe`): en [la última versión](https://github.com/FutureKiddo/kosmia/releases/latest).
 - **Tienda de Elysium:** en Elysium para Android o en Ágora, en el PC, busca Kosmia y pulsa Instalar.
 
 ## Desarrollo
 
-App de Android en Kotlin con Jetpack Compose.
+App de Android en Kotlin con Jetpack Compose. La versión de Windows está en `pc/`: Compose para escritorio, con la misma lógica del móvil (`app/src/main/java/.../logica`), que compila desde ahí sin copiarla.
 
 ```bash
-./gradlew testDebugUnitTest   # los tests
-./gradlew assembleDebug       # una APK de pruebas
+./gradlew testDebugUnitTest      # los tests
+./gradlew assembleDebug          # una APK de pruebas
+./gradlew -p pc run              # Kosmia para Windows
+./gradlew -p pc capturas         # sus capturas, sin abrir ventana (pc/build/capturas)
+./gradlew -p pc createDistributable   # la carpeta con Kosmia.exe y su Java
 ```
 
 La APK firmada necesita una clave propia en `key.properties`, que no está en el repositorio.

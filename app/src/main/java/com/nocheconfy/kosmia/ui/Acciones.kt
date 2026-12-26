@@ -10,6 +10,7 @@ import android.provider.Settings
 import com.nocheconfy.kosmia.datos.Kosmia
 import com.nocheconfy.kosmia.eco.Eco
 import com.nocheconfy.kosmia.eco.ErrorEco
+import com.nocheconfy.kosmia.eco.de
 import com.nocheconfy.kosmia.logica.Habito
 import com.nocheconfy.kosmia.logica.Libro
 import com.nocheconfy.kosmia.logica.Progreso
