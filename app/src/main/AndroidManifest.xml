@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Avisos a su hora exacta (si no se concede, salen con unos minutos de margen). -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <!-- Desde Android 11, para que le lleguen a Elysium Móvil los datos de sus widgets de hábitos. -->
+    <queries>
+        <package android:name="com.nocheconfy.elysium" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_kosmia"
+        android:roundIcon="@mipmap/ic_kosmia"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/Tema">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Compartir un texto con Kosmia lo convierte en hábito («Leer 20 min L X V»). -->
+            <intent-filter android:label="@string/crear_habito">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- Hábitos que llegan de otra app (Glaux, una copia): se enseñan y se traen solo si dices que sí. -->
+            <intent-filter android:label="@string/traer_habitos">
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.nocheconfy.kosmia.TRAER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.nocheconfy.kosmia.TRAER" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+        </activity>
+
+        <!-- El aviso de un hábito y su botón «Hecho». -->
+        <receiver
+            android:name=".servicio.Avisos"
+            android:exported="false" />
+
+        <!-- Elysium Móvil dibuja los widgets de hábitos: pide los datos y manda «hecho/deshacer»
+             (el receptor comprueba que lo manda Elysium de verdad). -->
+        <receiver
+            android:name=".servicio.ReceptorElysium"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.nocheconfy.elysium.PEDIR" />
+                <action android:name="com.nocheconfy.elysium.ORDEN" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Al encender el móvil, vuelve a poner el siguiente aviso. -->
+        <receiver
+            android:name=".servicio.Arranque"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

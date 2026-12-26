@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kosmia · buenas costumbres, sin agobios</title>
+<meta name="description" content="Tus hábitos de cada día en tu móvil Android, con avisos a tu hora y rachas que aguantan un mal día.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Kosmia · buenas costumbres, sin agobios">
+<meta property="og:description" content="Tus hábitos de cada día en tu móvil Android, con avisos a tu hora y rachas que aguantan un mal día.">
+<meta property="og:image" content="https://futurekiddo.github.io/kosmia/media/01-hoy.webp">
+<link rel="icon" type="image/png" href="media/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<style>:root { --acento: #6FD3D3; --sobre-acento: #041314; }</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="portada">
+  <div class="portada-izq">
+    <a class="marca" href="#"><img src="media/icono.png" width="40" height="40" alt="">Kosmia</a>
+    <div>
+      <h1><span class="linea"><span>Kosmia, tus hábitos</span></span><span class="linea"><span>sin agobios</span></span></h1>
+      <p class="apoyo">Tus hábitos de cada día en tu móvil Android, con avisos a tu hora y rachas que aguantan un mal día.</p>
+      <div class="acciones">
+        <a class="boton" href="https://github.com/FutureKiddo/kosmia/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>Descargar para Android</a>
+        <a class="enlace" href="#instalar">Cómo instalarla</a>
+      </div>
+    </div>
+  </div>
+  <div class="portada-der">
+    <a class="enlace arriba" href="https://github.com/FutureKiddo/kosmia">Código en GitHub</a>
+    <div class="frag frag-hoy" data-ui data-fragmento="hoy" role="group" aria-label="La pantalla de Hoy de Kosmia, de prueba">
+  <div class="kh-cab"><div><p class="kh-titulo">Hoy</p><p class="kh-resumen" data-resumen>3 de 5 hechos.</p></div>
+    <div class="anillo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="pista" cx="60" cy="60" r="52" stroke-width="9"/><circle class="arco" cx="60" cy="60" r="52" stroke-width="9"/></svg><span class="kh-pct" data-pct>60 %</span></div></div>
+  <form class="kh-crear" data-crear><label class="oculto" for="kh-escribe">Crea un hábito escribiéndolo</label>
+    <input id="kh-escribe" value="leer 20 min a las 22h" autocomplete="off" spellcheck="false" aria-describedby="kh-lee"><button type="submit" aria-label="Crear el hábito">+</button></form>
+  <p class="lee" id="kh-lee" data-lee aria-live="polite"></p>
+  <ul class="kh-lista" data-lista>
+    <li><button type="button" class="kh-hab" aria-pressed="true"><span class="kh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v16H9zM9 12h6"/></svg></span><span class="kh-txt"><b>Vitamina D</b><small>Racha de 32 días</small></span><span class="kh-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button></li>
+    <li><button type="button" class="kh-hab" aria-pressed="true"><span class="kh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4zM9 13l3-7 3 7m-5-2h4"/></svg></span><span class="kh-txt"><b>Inglés</b><small>15 de 15 min</small></span><span class="kh-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button></li>
+    <li><button type="button" class="kh-hab" aria-pressed="true"><span class="kh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4.5 10c5 2 10 2 15 0M4.5 14c5-2 10-2 15 0"/></svg></span><span class="kh-txt"><b>Estirar 10 min</b><small>Racha de 5 días</small></span><span class="kh-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button></li>
+    <li><button type="button" class="kh-hab" aria-pressed="false"><span class="kh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-4 9 4-9 4zM7 11v4c3 2 7 2 10 0v-4"/></svg></span><span class="kh-txt"><b>Estudiar</b><small>35 de 60 min</small></span><span class="kh-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button></li>
+    <li><button type="button" class="kh-hab" aria-pressed="false"><span class="kh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A8 8 0 1 1 9 4a6.5 6.5 0 0 0 11 11z"/></svg></span><span class="kh-txt"><b>Sin móvil en la cama</b><small>Racha de 12 días</small></span><span class="kh-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button></li>
+  </ul>
+</div>
+  </div>
+</header>
+
+<main>
+  <section class="seccion hace" id="hace" aria-labelledby="t-hace" style="margin-top: var(--hueco)">
+    <h2 id="t-hace">Lo que hace</h2>
+    <div class="hace-notas izq"><button type="button" class="nota" style="--y:130px" data-x="4.44" data-y="17.95" data-w="55.56" data-h="8.72"><b>Cómo va tu día</b><span>Cuántos llevas hechos y cuántos te quedan para cerrarlo.</span></button><button type="button" class="nota" style="--y:216px" data-x="4.44" data-y="28.97" data-w="91.11" data-h="7.18"><b>Escríbelo y se crea</b><span>«leer 20 min a las 22h» crea el hábito con su aviso a esa hora.</span></button><button type="button" class="nota" style="--y:400px" data-x="4.44" data-y="52.56" data-w="91.11" data-h="20.90"><b>Por momentos del día</b><span>Mañana, tarde y noche, cada hábito con su racha.</span></button></div>
+    <figure class="panel" data-ui><img src="media/01-hoy.webp" width="720" height="1560" alt="Kosmia: la pantalla de Hoy." decoding="async"><span class="foco" aria-hidden="true"></span></figure>
+    <div class="hace-notas der"><button type="button" class="nota" style="--y:64px" data-x="60.56" data-y="9.23" data-w="35.00" data-h="15.90"><b>El anillo del día</b><span>El porcentaje del día se llena con cada hábito que marcas.</span></button><button type="button" class="nota" style="--y:285px" data-x="4.44" data-y="37.82" data-w="91.11" data-h="12.56"><b>Tres formas de verlo</b><span>Una a una, Tu día por horas y la Semana.</span></button><button type="button" class="nota" style="--y:684px" data-x="4.44" data-y="88.97" data-w="91.11" data-h="8.08"><b>A medias también cuenta</b><span>«35 de 60 min»: suma minutos con +5 hasta completarlo.</span></button></div>
+  </section>
+
+  <section class="pantallas" id="pantallas" aria-labelledby="t-pantallas" style="margin-top: var(--hueco)">
+    <div class="pantallas-cab">
+      <h2 id="t-pantallas">Sus pantallas</h2>
+    </div>
+    <div class="fila" tabindex="0" aria-label="Pantallas de Kosmia; usa las flechas para pasar">
+      <figure class="pieza" data-nombre="Hoy" data-texto="El anillo del día, tus hábitos de mañana, tarde y noche y la casilla para crear uno escribiendo."><img src="media/01-hoy.webp" width="720" height="1560" alt="Kosmia: Hoy. El anillo del día, tus hábitos de mañana, tarde y noche y la casilla para crear uno escribiendo." loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="pieza" data-nombre="Una a una" data-texto="Un hábito cada vez y en grande, con sus rachas y los botones Hecho y En 30 min."><img src="media/02-una-a-una.webp" width="720" height="1560" alt="Kosmia: Una a una. Un hábito cada vez y en grande, con sus rachas y los botones Hecho y En 30 min." loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="pieza" data-nombre="Tu día" data-texto="Tus hábitos ordenados por horas, con la línea de «Ahora» y lo que toca a continuación."><img src="media/03-tu-dia.webp" width="720" height="1560" alt="Kosmia: Tu día. Tus hábitos ordenados por horas, con la línea de «Ahora» y lo que toca a continuación." loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="pieza" data-nombre="Tu semana" data-texto="Lo cumplido cada día de la semana y medio año de días de un vistazo."><img src="media/04-tu-semana.webp" width="720" height="1560" alt="Kosmia: Tu semana. Lo cumplido cada día de la semana y medio año de días de un vistazo." loading="lazy" decoding="async" draggable="false"></figure>
+      <figure class="pieza" data-nombre="Un hábito" data-texto="La ficha de «Leer 20 minutos», con su motivo, sus rachas y el calendario del mes."><img src="media/05-habito.webp" width="720" height="1560" alt="Kosmia: Un hábito. La ficha de «Leer 20 minutos», con su motivo, sus rachas y el calendario del mes." loading="lazy" decoding="async" draggable="false"></figure>
+    </div>
+    <div class="pie-pieza" aria-live="polite"><h3>Hoy</h3><p>El anillo del día, tus hábitos de mañana, tarde y noche y la casilla para crear uno escribiendo.</p><p class="cuenta">1 de 5</p>
+      <div class="pantallas-mandos">
+        <button type="button" class="redondo" data-ir="antes" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="redondo" data-ir="despues" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div></div>
+  </section>
+
+  <section class="seccion datos" id="novedades" aria-labelledby="t-novedades" style="margin-top: var(--hueco)" data-entra>
+    <h2 id="t-novedades">Novedades y lo que pide</h2>
+    <div><div class="grupo"><p>Lo nuevo de la 0.2.1</p><ul class="filas"><li><span class="punto" aria-hidden="true"></span><span class="texto">Los avisos de tus hábitos ya enseñan la hora a la que llegan.</span><span class="valor">Avisos</span></li><li><span class="punto" aria-hidden="true"></span><span class="texto">Si llevabas tus hábitos en Glaux, te los traes en un momento.</span><span class="valor">Glaux</span></li></ul></div>
+<div class="grupo"><p>Lo que trae</p><ul class="filas"><li><span class="punto" aria-hidden="true"></span><span class="texto">Escribe «leer 20 min a las 22h» y el hábito se crea solo, con su aviso a esa hora.</span><span class="valor">Hoy</span></li><li><span class="punto" aria-hidden="true"></span><span class="texto">Marca lo que vas haciendo con un toque, también desde el aviso.</span><span class="valor">Avisos</span></li><li><span class="punto" aria-hidden="true"></span><span class="texto">Tu día por horas, tu semana y medio año de un vistazo.</span><span class="valor">Semana</span></li><li><span class="punto" aria-hidden="true"></span><span class="texto">Si un día no puedes, un comodín guarda tu racha.</span><span class="valor">Rachas</span></li></ul></div></div>
+    <div><div class="grupo"><p>Lo que pide</p><ul class="filas"><li><span class="punto" aria-hidden="true"></span><span class="texto">Un móvil con Android 10 o más nuevo.</span><span class="valor">Android 10+</span></li><li><span class="punto" aria-hidden="true"></span><span class="texto">Internet solo si quieres compartirla con tu casa.</span><span class="valor">Opcional</span></li></ul></div>
+<div class="grupo"><p>Gratis de verdad</p><ul class="filas"><li><span class="punto" aria-hidden="true"></span><span class="texto">Sin cuenta: para unirte a tu casa basta un código</span><span class="valor">Sin cuenta</span></li><li><span class="punto" aria-hidden="true"></span><span class="texto">Sin anuncios y sin compras dentro</span><span class="valor">Gratis</span></li><li><span class="punto" aria-hidden="true"></span><span class="texto">Código abierto: lo puedes leer, copiar y mejorar</span><span class="valor">GPL-3.0</span></li></ul></div></div>
+  </section>
+
+  <section class="seccion instalar" id="instalar" aria-labelledby="t-instalar">
+    <h2 id="t-instalar">Cómo instalarla</h2>
+    <div class="pasos">
+      <div class="paso" data-paso="1"><p>Primero, abre la Tienda de Elysium.</p><p>Está en Elysium para Android y en Ágora, en tu PC. ¿Aún no la tienes? Baja el APK directamente <a class="enlace" href="https://github.com/FutureKiddo/kosmia/releases/latest">desde GitHub</a>.</p></div>
+      <div class="paso" data-paso="2"><p>Luego, pulsa Instalar.</p><p>La Tienda baja el archivo y comprueba que es el bueno antes de instalarlo. Si Android te lo pide, deja que la Tienda instale apps.</p></div>
+      <div class="paso" data-paso="3"><p>Y ábrela: ya está.</p><p>Sin cuenta ni registro: empiezas en cuanto se abre. Cuando salga una versión nueva, te avisa la misma Tienda.</p></div>
+    </div>
+    <div class="escenario" data-estado="1"><div class="frag frag-tienda" data-ui>
+  <div class="ft-cab"><b>Tienda</b><span>La familia Elysium</span></div>
+  <div class="ft-app"><img src="media/icono.png" width="60" height="60" alt=""><div><b>Kosmia</b><small>Buenas costumbres, sin agobios · 0.2.1</small></div></div>
+  <div class="ft-estado">
+    <div class="ft-e1"><span class="ft-boton">Instalar</span></div>
+    <div class="ft-e2"><div class="ft-linea"><span>Comprobando el archivo…</span><b>Kosmia-0.2.1.apk</b></div><div class="ft-barra"><i></i></div></div>
+    <div class="ft-e3"><div class="ft-linea"><span>Instalada</span><b>0.2.1</b></div><span class="ft-boton">Abrir</span></div>
+  </div>
+  <div class="ft-otras"><div class="ft-otra"><img src="media/familia-apolus.png" width="32" height="32" alt=""><span><b>Apolus</b> · Tu música, con la letra al segundo</span></div><div class="ft-otra"><img src="media/familia-glaux.png" width="32" height="32" alt=""><span><b>Glaux</b> · Tus estudios del insti, en orden</span></div></div>
+</div></div>
+  </section>
+
+  <section class="seccion carta" id="nombre" aria-labelledby="t-nombre" data-entra>
+    <figure>
+      <img src="media/nombre.webp" width="1100" height="1375" alt="Gran ánfora griega de barro decorada de arriba abajo con bandas de grecas y meandros." loading="lazy" decoding="async" style="object-position: 50% 40%; --forma: 4 / 5">
+      <figcaption>Ánfora del Pintor del Dípilon, Atenas, hacia el 750 a. C. Museo Arqueológico Nacional de Atenas.</figcaption>
+    </figure>
+    <div class="carta-texto">
+      <h2 id="t-nombre">Por qué se llama Kosmia</h2>
+      <p>Kosmos (κόσμος) quería decir orden: las cosas bien puestas, cada una en su sitio. Los griegos lo decían de un ejército en formación, de una casa bien llevada y, al final, del universo entero.</p><p>Kosmia va de eso: poner un poco de orden en tus días sin agobiarte. Un hábito cada vez, a su hora, y una racha que aguanta si un día no llegas.</p><p>Su marca es el meandro, la greca que los griegos pintaban alrededor de sus vasijas, como en esta ánfora de hace casi tres mil años.</p><p>Es gratis, sin anuncios y de código abierto, como el resto de la familia Elysium.</p>
+      <p class="firma">FutureKiddo</p>
+      <p>Hace la familia Elysium</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie" aria-labelledby="t-familia">
+  <h2 id="t-familia">La familia Elysium</h2>
+  <ul class="familia">
+    <li><a class="fam" style="--c:#E6E6EA" href="https://futurekiddo.github.io/elysium/"><img src="media/familia-elysium-pc.png" width="56" height="56" alt=""><b>Elysium</b><span class="lema">Tu PC, más bonito y más a mano</span><span class="donde">Windows</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+    <li><a class="fam" style="--c:#E6E6EA" href="https://futurekiddo.github.io/elysium-movil/"><img src="media/familia-elysium-movil.png" width="56" height="56" alt=""><b>Elysium para Android</b><span class="lema">Tu PC en el bolsillo</span><span class="donde">Android</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+    <li><a class="fam" style="--c:#E9C46A" href="https://futurekiddo.github.io/apolus/"><img src="media/familia-apolus.png" width="56" height="56" alt=""><b>Apolus</b><span class="lema">Tu música, con la letra al segundo</span><span class="donde">Android y Windows</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+    <li><a class="fam" style="--c:#B5CF8E" href="https://futurekiddo.github.io/glaux/"><img src="media/familia-glaux.png" width="56" height="56" alt=""><b>Glaux</b><span class="lema">Tus estudios del insti, en orden</span><span class="donde">Android y Windows</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+    <li><a class="fam" style="--c:#F2704F" href="https://futurekiddo.github.io/nemeus/"><img src="media/familia-nemeus.png" width="56" height="56" alt=""><b>Nemeus</b><span class="lema">Tu entreno del gym, serie a serie</span><span class="donde">Android</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+    <li><a class="fam" style="--c:#CDB4F5" href="https://futurekiddo.github.io/iridia/"><img src="media/familia-iridia.png" width="56" height="56" alt=""><b>Iridia</b><span class="lema">La cámara que te ayuda a encuadrar</span><span class="donde">Android</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+  </ul>
+  <div class="tablero">
+    <div class="baldosa b-frase">
+      <p>Kosmia es gratis, sin anuncios y de código abierto.</p>
+      <p class="legal">© 2026 FutureKiddo · <a href="https://github.com/FutureKiddo/kosmia/blob/main/LICENSE">Licencia GPL-3.0</a>. Imagen de «Kosmia»: <a href="https://commons.wikimedia.org/w/index.php?curid=85147175">&quot;Attic Late geometric amphora, Dipylon Painter, 750 BC, NAMA 803, 191229&quot; by Zde, CC BY-SA 4.0, via Wikimedia Commons</a>.</p>
+    </div>
+    <nav class="baldosa b-menu" aria-label="En esta página">
+      <ul>
+        <li><a href="#hace">Lo que hace</a></li>
+        <li><a href="#pantallas">Sus pantallas</a></li>
+        <li><a href="#novedades">Novedades</a></li>
+        <li><a href="#instalar">Cómo instalarla</a></li>
+        <li><a href="#nombre">Por qué se llama Kosmia</a></li>
+      </ul>
+    </nav>
+    <div class="baldosa b-version"><b>0.2.1</b><p>La versión de ahora, para Android.</p></div>
+    <div class="baldosa b-ayuda"><p>¿Algo no va bien o se te ocurre una idea?</p><a class="enlace" href="https://github.com/FutureKiddo/kosmia/issues">Cuéntalo en GitHub</a></div>
+    <div class="baldosa b-nombre" aria-hidden="true"><span>Kosmia</span></div>
+    <a class="baldosa b-bajar" href="https://github.com/FutureKiddo/kosmia/releases/latest"><b>Descárgala gratis para Android</b><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 48 48 16M22 16h26v26"/></svg></a>
+  </div>
+</footer>
+
+<script src="pagina.js"></script>
+</body>
+</html>

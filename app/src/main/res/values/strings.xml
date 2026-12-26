@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kosmia</string>
+    <string name="crear_habito">Crear hábito en Kosmia</string>
+    <string name="traer_habitos">Traer hábitos a Kosmia</string>
+    <string name="canal_avisos">Avisos de hábitos</string>
+    <string name="canal_avisos_desc">Te recuerda tus hábitos a la hora que elegiste</string>
+    <string name="hecho">Hecho</string>
+    <string name="luego">En 30 min</string>
+</resources>

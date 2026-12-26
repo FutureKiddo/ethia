@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La greca (meandro griego): una espiral cuadrada, blanca sobre negro. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M33,75 L33,33 L75,33 L75,67 L45,67 L45,45 L63,45 L63,56 L54,56"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter" />
+</vector>
