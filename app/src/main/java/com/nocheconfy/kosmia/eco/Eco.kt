@@ -1,5 +1,5 @@
 // Kosmia en el ecosistema (la base de datos común, en Supabase).
-// Formato y funciones: app_estudios/supabase/ECOSISTEMA.md (sección Kosmia).
+// Formato y funciones: glaux/supabase/ECOSISTEMA.md (sección Kosmia).
 //
 // - Entra de forma anónima y se une a tu "casa" con el código de Glaux.
 // - Lee los eventos para "kosmia" (hábito hecho desde Nemeus, Elysium, el launcher...) y los cierra.
@@ -234,7 +234,7 @@ class Eco(private val p: Libreta, private val nombrePorDefecto: String = "Kosmia
         /** El tipo de aparato en la casa (el servidor tiene que conocerlo: ver supabase/kosmia.sql). */
         const val TIPO = "kosmia"
 
-        // La misma base que Glaux (app_estudios/lib/features/grupos/config.dart). La clave
+        // La misma base que Glaux (glaux/lib/features/grupos/config.dart). La clave
         // "publicable" está hecha para ir dentro de las apps: lo que cada uno puede ver o
         // cambiar lo deciden las reglas del servidor.
         private const val URL_BASE = "https://qrovmrhjojparnhbgwdd.supabase.co"

@@ -1,3 +1,4 @@
+import java.io.File
 import java.time.Duration
 import java.util.Properties
 
@@ -8,6 +9,8 @@ plugins {
 }
 
 // La clave de firma propia (si está). Sin ella, la versión final se firma con la de depuración.
+// Desde la 0.3.1 la propia es la de AndroidKeys\Kosmia, con rotación desde la de depuración (firmarReleaseConRotacion,
+// abajo): así la 0.3.1 se instala encima de la 0.3.0 y de antes, que iban firmadas con la de depuración, sin borrar nada.
 val clave = Properties().apply {
     val f = rootProject.file("key.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -21,14 +24,15 @@ android {
         applicationId = "com.nocheconfy.kosmia"
         minSdk = 29
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.3.0"
+        versionCode = 5
+        versionName = "0.3.1"
     }
 
     signingConfigs {
         create("propia") {
             if (!clave.isEmpty) {
                 storeFile = file(clave.getProperty("storeFile"))
+                storeType = clave.getProperty("storeType")
                 storePassword = clave.getProperty("storePassword")
                 keyAlias = clave.getProperty("keyAlias")
                 keyPassword = clave.getProperty("keyPassword")
@@ -69,6 +73,80 @@ android {
             it.forkEvery = 1
         }
     }
+}
+
+
+// La firma v3 con rotación (como Iridia): el APK lleva la cadena «Android Debug → Kosmia Release» (kosmia-lineage.bin),
+// así Android acepta la actualización aunque lo instalado se firmara con la clave de depuración. Se hace con apksigner
+// después de empaquetar; las contraseñas van por variables de entorno, nunca en la línea de órdenes.
+val firmarReleaseConRotacion = tasks.register("firmarReleaseConRotacion") {
+    val apkRelease = layout.buildDirectory.file("outputs/apk/release/app-release.apk")
+
+    doLast {
+        check(!clave.isEmpty) { "Falta key.properties: no se puede firmar el APK release con rotación." }
+
+        val keystore = rootProject.file(checkNotNull(clave.getProperty("storeFile")))
+        val lineage = File(checkNotNull(clave.getProperty("lineageFile")))
+        val debugKeystore = File(System.getProperty("user.home"), ".android/debug.keystore")
+        val buildTools = File(android.sdkDirectory, "build-tools/${android.buildToolsVersion}")
+        val apksigner = File(buildTools, "lib/apksigner.jar")
+        val java = File(System.getProperty("java.home"), "bin/java.exe")
+        val apk = apkRelease.get().asFile
+        val rotado = File(apk.parentFile, "app-release-rotado.apk")
+
+        check(keystore.isFile) { "No se encuentra el almacén de la clave de Kosmia: $keystore" }
+        check(lineage.isFile) { "No se encuentra la cadena de rotación: $lineage" }
+        check(debugKeystore.isFile) { "No se encuentra la clave antigua de Android Debug: $debugKeystore" }
+        check(apksigner.isFile) { "No se encuentra apksigner: $apksigner" }
+        check(java.isFile) { "No se encuentra Java: $java" }
+        check(apk.isFile) { "No se encuentra el APK release: $apk" }
+        check(!rotado.exists() || rotado.delete()) { "No se pudo retirar el APK temporal anterior." }
+
+        val firmar = listOf(
+            java.absolutePath, "-jar", apksigner.absolutePath, "sign",
+            "--ks", debugKeystore.absolutePath, "--ks-key-alias", "androiddebugkey",
+            "--ks-pass", "pass:android", "--key-pass", "pass:android",
+            "--next-signer",
+            "--ks", keystore.absolutePath, "--ks-key-alias", checkNotNull(clave.getProperty("keyAlias")),
+            "--ks-pass", "env:KOSMIA_STORE_PASS", "--key-pass", "env:KOSMIA_KEY_PASS",
+            "--lineage", lineage.absolutePath,
+            "--rotation-min-sdk-version", "29",
+            "--v4-signing-enabled", "false",
+            "--out", rotado.absolutePath,
+            apk.absolutePath,
+        )
+
+        fun ejecutar(argumentos: List<String>, entorno: Map<String, String> = emptyMap()): Int {
+            val proceso = ProcessBuilder(argumentos).directory(rootProject.projectDir)
+            proceso.environment().putAll(entorno)
+            proceso.inheritIO()
+            return proceso.start().waitFor()
+        }
+
+        check(
+            ejecutar(
+                firmar,
+                mapOf(
+                    "KOSMIA_STORE_PASS" to checkNotNull(clave.getProperty("storePassword")),
+                    "KOSMIA_KEY_PASS" to checkNotNull(clave.getProperty("keyPassword")),
+                ),
+            ) == 0,
+        ) { "apksigner no pudo firmar el APK con la rotación." }
+
+        val comprobar = listOf(
+            java.absolutePath, "-jar", apksigner.absolutePath, "verify",
+            "--verbose", "--print-certs", "--min-sdk-version", "29", rotado.absolutePath,
+        )
+        check(ejecutar(comprobar) == 0) { "La firma rotada no pasó la verificación de apksigner." }
+        rotado.copyTo(apk, overwrite = true)
+        check(rotado.delete()) { "No se pudo retirar el APK temporal rotado." }
+        File(rotado.parentFile, "${rotado.name}.idsig").delete()
+    }
+}
+
+tasks.configureEach {
+    // Sin key.properties (un clon del repositorio) no hay rotación: la versión final queda con la de depuración.
+    if (!clave.isEmpty && name == "packageRelease") finalizedBy(firmarReleaseConRotacion)
 }
 
 kotlin {
