@@ -1,4 +1,4 @@
-// Kosmia para el PC: una compilación aparte de la del móvil (la del móvil, ../, no cambia nada por esto).
+// Ethia para el PC: una compilación aparte de la del móvil (la del móvil, ../, no cambia nada por esto).
 // Mismas versiones que Apolus para el PC (ya están en el PC).
 pluginManagement {
     repositories {
@@ -21,4 +21,4 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "KosmiaPC"
+rootProject.name = "EthiaPC"

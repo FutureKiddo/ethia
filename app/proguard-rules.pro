@@ -1,1 +1,1 @@
-# Kosmia no usa reflexión.
+# Ethia no usa reflexión.

@@ -9,23 +9,38 @@ plugins {
 }
 
 // La clave de firma propia (si está). Sin ella, la versión final se firma con la de depuración.
-// Desde la 0.3.1 la propia es la de AndroidKeys\Kosmia, con rotación desde la de depuración (firmarReleaseConRotacion,
-// abajo): así la 0.3.1 se instala encima de la 0.3.0 y de antes, que iban firmadas con la de depuración, sin borrar nada.
+// Es la de Kosmia (AndroidKeys\Kosmia), con rotación desde la de depuración (firmarReleaseConRotacion, abajo):
+// la 0.3.1 se instaló así encima de la 0.3.0, y Ethia y el puente van con la misma para que se reconozcan.
 val clave = Properties().apply {
     val f = rootProject.file("key.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
 
+// Kosmia ahora se llama Ethia, también por dentro: el paquete es com.nocheconfy.ethia (una app nueva para Android).
+// La versión PUENTE es la última con el paquete de antes (com.nocheconfy.kosmia): se instala encima de la Kosmia
+// que tengas, sigue funcionando igual y le da todos tus datos a Ethia (mudanza/PuenteMudanza.kt). Cuando Ethia se
+// los ha llevado, solo enseña «Ya usas Ethia» y el botón para quitarla. Se compila así:
+//   gradlew :app:assembleRelease -Ppuente=true
+val puente: Boolean = (project.findProperty("puente") as String?) == "true"
+
 android {
-    namespace = "com.nocheconfy.kosmia"
+    // El paquete del código es el nuevo en las dos versiones.
+    namespace = "com.nocheconfy.ethia"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.nocheconfy.kosmia"
+        applicationId = if (puente) "com.nocheconfy.kosmia" else "com.nocheconfy.ethia"
         minSdk = 29
         targetSdk = 36
-        versionCode = 5
-        versionName = "0.3.1"
+        // el puente: la Kosmia 0.3.1 era la 5; Ethia empieza por encima de los dos
+        versionCode = if (puente) 6 else 7
+        versionName = if (puente) "0.3.2" else "0.4.0"
+        // mientras estén las dos, no hay dos iconos iguales: el puente se queda con el de Kosmia
+        resValue("string", "app_name", if (puente) "Ethia (antes)" else "Ethia")
+        manifestPlaceholders["icono"] = if (puente) "@mipmap/ic_kosmia" else "@mipmap/ic_launcher"
+        manifestPlaceholders["iconoRedondo"] = if (puente) "@mipmap/ic_kosmia" else "@mipmap/ic_launcher_round"
+        manifestPlaceholders["puente"] = puente.toString()
+        buildConfigField("boolean", "PUENTE", puente.toString())
     }
 
     signingConfigs {
@@ -56,6 +71,9 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
+        // el nombre de la app sale de resValue: «Ethia», o «Ethia (antes)» en el puente
+        resValues = true
     }
 
     testOptions {
@@ -94,7 +112,7 @@ val firmarReleaseConRotacion = tasks.register("firmarReleaseConRotacion") {
         val apk = apkRelease.get().asFile
         val rotado = File(apk.parentFile, "app-release-rotado.apk")
 
-        check(keystore.isFile) { "No se encuentra el almacén de la clave de Kosmia: $keystore" }
+        check(keystore.isFile) { "No se encuentra el almacén de la clave (la de Kosmia, que firma Ethia): $keystore" }
         check(lineage.isFile) { "No se encuentra la cadena de rotación: $lineage" }
         check(debugKeystore.isFile) { "No se encuentra la clave antigua de Android Debug: $debugKeystore" }
         check(apksigner.isFile) { "No se encuentra apksigner: $apksigner" }

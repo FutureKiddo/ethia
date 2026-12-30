@@ -1,4 +1,4 @@
-"""Los sonidos de Kosmia, hechos desde cero (nada de bancos de sonidos): «cristal y agua».
+"""Los sonidos de Ethia (antes Kosmia), hechos desde cero (nada de bancos de sonidos): «cristal y agua».
 
 Uso: python -I herramientas/sonidos.py            -> escribe app/src/main/res/raw/k_*.wav
      python -I herramientas/sonidos.py --muestra  -> además, herramientas/muestra_sonidos.wav con todos seguidos

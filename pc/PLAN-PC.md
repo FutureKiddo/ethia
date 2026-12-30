@@ -1,4 +1,6 @@
-# Kosmia para Windows: el plan
+# Ethia para Windows: el plan
+
+> Este plan se escribió cuando la app aún se llamaba Kosmia: donde pone Kosmia, hoy es Ethia (paquete `com.nocheconfy.ethia`, código en `pc/src/main/kotlin/com/nocheconfy/ethia/pc`, datos en `%APPDATA%\Noche Confy\Ethia`). Las claves de la casa (`kosmia.habitos`, `kosmia.libro.<aparato>` y el tipo `kosmia`) no han cambiado.
 
 Versión de PC de Kosmia, con cada pantalla rediseñada para ordenador. Las mismas cuentas y los mismos hábitos que en el móvil.
 

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Kosmia</string>
-    <string name="crear_habito">Crear hábito en Kosmia</string>
-    <string name="traer_habitos">Traer hábitos a Kosmia</string>
+    <!-- app_name viene de app/build.gradle.kts: «Ethia», o «Ethia (antes)» en el puente -->
+    <string name="crear_habito">Crear hábito en Ethia</string>
+    <string name="traer_habitos">Traer hábitos a Ethia</string>
     <string name="canal_avisos">Avisos de hábitos</string>
     <string name="canal_avisos_desc">Te recuerda tus hábitos a la hora que elegiste</string>
     <string name="hecho">Hecho</string>

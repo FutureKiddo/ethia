@@ -145,7 +145,7 @@
     setInterval(() => { if (!marcha) pintar(); }, 15000);   // la hora de «acabas a las» sigue al reloj
   }
 
-  /* ---------------------------------------------------------------- Kosmia · Hoy */
+  /* ---------------------------------------------------------------- Ethia · Hoy */
   const hoy = $('[data-fragmento="hoy"]');
   if (hoy) {
     const lista = $('[data-lista]', hoy), entrada = $('input', hoy), lee = $('[data-lee]', hoy);

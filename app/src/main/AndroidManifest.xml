@@ -7,15 +7,27 @@
     <!-- Avisos a su hora exacta (si no se concede, salen con unos minutos de margen). -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
-    <!-- Desde Android 11, para que le lleguen a Elysium Móvil los datos de sus widgets de hábitos. -->
+    <!-- La mudanza de Kosmia (com.nocheconfy.kosmia, la versión puente) a Ethia (com.nocheconfy.ethia): solo una
+         app firmada con la misma clave puede abrir el puente (mudanza/PuenteMudanza.kt). Lo declaran las dos. -->
+    <permission
+        android:name="com.nocheconfy.ethia.permission.MIGRAR"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.nocheconfy.ethia.permission.MIGRAR" />
+    <!-- «Quitar Kosmia de antes» / «Quitar esta app»: abre la pregunta de Android, no desinstala sola. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
     <queries>
+        <!-- Desde Android 11, para que le lleguen a Elysium Móvil los datos de sus widgets de hábitos. -->
         <package android:name="com.nocheconfy.elysium" />
+        <!-- Las dos, para la mudanza: Kosmia (la de antes, o su versión puente) y Ethia. -->
+        <package android:name="com.nocheconfy.kosmia" />
+        <package android:name="com.nocheconfy.ethia" />
     </queries>
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_kosmia"
-        android:roundIcon="@mipmap/ic_kosmia"
+        android:icon="${icono}"
+        android:roundIcon="${iconoRedondo}"
         android:label="@string/app_name"
         android:supportsRtl="false"
         android:theme="@style/Tema">
@@ -28,7 +40,15 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Compartir un texto con Kosmia lo convierte en hábito («Leer 20 min L X V»). -->
+        </activity>
+
+        <!-- Lo que llega de otras apps, en un alias de MainActivity: así el puente lo puede apagar después de la
+             mudanza (que «Compartir» no siga ofreciendo la de antes). -->
+        <activity-alias
+            android:name=".ui.Compartir"
+            android:exported="true"
+            android:targetActivity=".ui.MainActivity">
+            <!-- Compartir un texto con Ethia lo convierte en hábito («Leer 20 min L X V»). -->
             <intent-filter android:label="@string/crear_habito">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -41,16 +61,27 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/json" />
             </intent-filter>
+            <!-- «Llevar a Ethia» de Glaux: la acción nueva y, mientras se pasa todo a Ethia, también la de Kosmia. -->
             <intent-filter>
+                <action android:name="com.nocheconfy.ethia.TRAER" />
                 <action android:name="com.nocheconfy.kosmia.TRAER" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <intent-filter>
+                <action android:name="com.nocheconfy.ethia.TRAER" />
                 <action android:name="com.nocheconfy.kosmia.TRAER" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/json" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+
+        <!-- El puente de la mudanza: solo encendido en la versión puente (com.nocheconfy.kosmia, -Ppuente=true). -->
+        <provider
+            android:name=".mudanza.PuenteMudanza"
+            android:authorities="${applicationId}.puente"
+            android:enabled="${puente}"
+            android:exported="true"
+            android:permission="com.nocheconfy.ethia.permission.MIGRAR" />
 
         <!-- El aviso de un hábito y su botón «Hecho». -->
         <receiver

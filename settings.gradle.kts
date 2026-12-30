@@ -1,4 +1,4 @@
-// Kosmia: tus hábitos en el móvil, sincronizados con Ágora (Elysium) por la casa del ecosistema.
+// Ethia: tus hábitos en el móvil, sincronizados con Ágora (Elysium) por la casa del ecosistema.
 pluginManagement {
     repositories {
         google()
@@ -21,5 +21,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Kosmia"
+rootProject.name = "Ethia"
 include(":app")
