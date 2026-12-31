@@ -29,6 +29,18 @@ Antes se llamaba Kosmia. Su nombre viene de éthos (ἔθος), «costumbre».
 - Si llevabas tus hábitos en Glaux, te los traes en un momento.
 - **En el PC (Windows):** Hoy, tu día y tu semana a la vez, clic derecho y atajos de teclado, avisos desde la bandeja y la misma casa que el móvil para tenerlo todo sincronizado.
 
+## Con la familia Elysium
+
+- **Elysium para Android** pone tus hábitos de hoy en un widget de la pantalla de inicio, y los marcas desde ahí.
+- **Nemeus** marca solo «Ir al gym» al acabar el entreno, si las dos apps están en la misma casa.
+- **Tu casa:** con un código, el móvil, la tablet y el PC llevan los mismos hábitos, sin crear ninguna cuenta.
+
+## Tus datos
+
+- Sin cuenta y sin anuncios. Tus hábitos y tu historial se guardan en tu móvil (o en tu PC).
+- Solo si te unes a una casa se sincronizan por internet con tus otros aparatos, a través del servidor de esa casa.
+- Ethia no se conecta a nada más: sin estadísticas y sin rastreo.
+
 ## Descargar
 
 - **Android (APK)** y **Windows** (`Instalar Ethia.exe`): en [la última versión](https://github.com/FutureKiddo/ethia/releases/latest).
